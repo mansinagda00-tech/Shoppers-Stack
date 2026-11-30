@@ -124,17 +124,15 @@ test("successful order", async ({page}) => {
      //await expect(OnlinePayPgobj.payAmtIframe).toBeEnabled()
      await page.waitForTimeout(2000)
 
-for (let frame of page.frames()) {                             //Gets all frames one by one.
-    let payNow = frame.getByRole('button', { name: 'Pay Now' }) //Searches for the Pay Now button in that frame.
 
-    if (await payNow.count() > 0) {                             //Checks whether the Pay Now button is found.
-        await payNow.click()                                  // If found, clicks the button.
-        break                                           //Stops the loop after clicking.
-    }
-}
-
+     await OnlinePayPgobj.finalpaybtn.click()
      await page.screenshot({path : "screenshot/orderusingnetbanking.png"})
 })
+
+
+
+
+
 
 
 

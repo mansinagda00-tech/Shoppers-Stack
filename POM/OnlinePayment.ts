@@ -15,6 +15,7 @@ class OnlinePaymentPage
     netBankingLogin : Locator
     netbankingiframe : FrameLocator
     netbankingloginiframe : FrameLocator
+    mainpaynowiframe : FrameLocator
     payAmtIframe : FrameLocator
     finalpaybtn : Locator
     
@@ -39,12 +40,12 @@ class OnlinePaymentPage
         this.userid = this.netbankingloginiframe.locator('//*[@id="User ID"]')
         this.password = this.netbankingloginiframe.locator('//*[@id="Password"]')
         this.submitbtn2 = this.netbankingloginiframe.locator('button[id="Submit"]')
-        //this.finalpaybtn = this.payAmtIframe.locator('//*[@id="root"]/div[2]/div[2]/div/button')
 
         //third iframe
-        this.payAmtIframe = this.netbankingloginiframe.frameLocator('//*[@id="root"]/section/article/iframe[1]')
-        this.finalpaybtn = this.payAmtIframe.getByRole('button', { name: /Pay Now/i })
-        
+        this.mainpaynowiframe = this.netbankingloginiframe.frameLocator('//*[@id="root"]/section/div[1]/iframe')
+        this.payAmtIframe = this.mainpaynowiframe.frameLocator('//*[@id="root"]/section/article/iframe[1]')
+        this.finalpaybtn = this.payAmtIframe.locator('//*[@id="root"]/div[2]/div[2]/div/button')
+
     }
 }
 
